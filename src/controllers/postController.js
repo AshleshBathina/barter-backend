@@ -250,6 +250,7 @@ export const getPosts = async (req, res) => {
       title: { $regex: search, $options: "i" },
       type: type,
     })
+      .populate("author", "username")
       .sort({ [sort]: sortOrder })
       .skip(offset)
       .limit(limit);
@@ -282,7 +283,7 @@ export const getPostById = async (req, res) => {
     const post = await Post.findOne({
       _id: id,
       author: req.user?._id,
-    });
+    }).populate("author", "username");
 
     if (!post) {
       return res.status(404).json({
