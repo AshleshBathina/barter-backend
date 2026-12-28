@@ -282,7 +282,6 @@ export const getPostById = async (req, res) => {
 
     const post = await Post.findOne({
       _id: id,
-      author: req.user?._id,
     }).populate("author", "username");
 
     if (!post) {
